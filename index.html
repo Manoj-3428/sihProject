@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Civic Issue Admin Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyB41DRUbKWJHPxaFjMAwdrzWzbVKartNGg&callback=initMap" async defer></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-city"></i>
+                    <span>CivicAdmin</span>
+                </div>
+            </div>
+            
+            <ul class="nav-menu">
+                <li class="nav-item active" data-tab="overview">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Overview</span>
+                </li>
+                <li class="nav-item" data-tab="map">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <span>Live Map</span>
+                </li>
+                <li class="nav-item" data-tab="issues">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span>Issues</span>
+                </li>
+                <li class="nav-item" data-tab="tasks">
+                    <i class="fas fa-tasks"></i>
+                    <span>Task Management</span>
+                </li>
+                <li class="nav-item" data-tab="analytics">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Analytics</span>
+                </li>
+
+            </ul>
+            
+            <div class="sidebar-footer">
+                <div class="admin-info">
+                    <img src="https://via.placeholder.com/40" alt="Admin" class="admin-avatar">
+                    <div class="admin-details">
+                                                 <span class="admin-name">Admin Dashboard</span>
+                        <span class="admin-role">System Admin</span>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <h1 id="page-title">Dashboard Overview</h1>
+                    <p id="page-subtitle">Welcome back! Here's what's happening today.</p>
+                </div>
+                <div class="header-right">
+                    <div class="notifications">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content Area -->
+            <div class="content-area">
+                <!-- Overview Tab -->
+                <div class="tab-content active" id="overview">
+                    <!-- Stats Cards -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-exclamation-circle"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>Total Issues</h3>
+                                <p class="stat-number">1,247</p>
+                                <span class="stat-change positive">+12% from last week</span>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>Pending</h3>
+                                <p class="stat-number">89</p>
+                                <span class="stat-change negative">+5% from yesterday</span>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>Resolved</h3>
+                                <p class="stat-number">1,158</p>
+                                <span class="stat-change positive">+8% from last week</span>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>Active Users</h3>
+                                <p class="stat-number">2,341</p>
+                                <span class="stat-change positive">+15% from last month</span>
+                            </div>
+                        </div>
+                    </div>
+
+                                         <!-- Recent Activity -->
+                     <div class="recent-activity">
+                         <h3>Recent Activity</h3>
+                         <div class="activity-list">
+                             <div class="activity-item">
+                                 <div class="activity-icon">
+                                     <i class="fas fa-plus"></i>
+                                 </div>
+                                 <div class="activity-content">
+                                     <p>New pothole reported on Main Street</p>
+                                     <span>2 minutes ago</span>
+                                 </div>
+                             </div>
+                             <div class="activity-item">
+                                 <div class="activity-icon">
+                                     <i class="fas fa-check"></i>
+                                 </div>
+                                 <div class="activity-content">
+                                     <p>Street light issue resolved</p>
+                                     <span>15 minutes ago</span>
+                                 </div>
+                             </div>
+                             <div class="activity-item">
+                                 <div class="activity-icon">
+                                     <i class="fas fa-user"></i>
+                                 </div>
+                                 <div class="activity-content">
+                                     <p>New user registration: John Doe</p>
+                                     <span>1 hour ago</span>
+                                 </div>
+                             </div>
+                             <div class="activity-item">
+                                 <div class="activity-icon">
+                                     <i class="fas fa-exclamation"></i>
+                                 </div>
+                                 <div class="activity-content">
+                                     <p>Urgent: Water pipeline burst reported</p>
+                                     <span>2 hours ago</span>
+                                 </div>
+                             </div>
+                         </div>
+                     </div>
+                </div>
+
+                <!-- Map Tab -->
+                <div class="tab-content" id="map">
+                    <div class="map-container">
+                        <div class="map-header">
+                            <h3>Live Issue Map</h3>
+                            <div class="map-controls">
+                                <select class="filter-select">
+                                    <option>All Issues</option>
+                                    <option>Road</option>
+                                    <option>Electricity</option>
+                                    <option>Water</option>
+                                    <option>Sanitation</option>
+                                    <option>Others</option>
+                                </select>
+                                <button class="refresh-btn">
+                                    <i class="fas fa-sync-alt"></i>
+                                    Refresh
+                                </button>
+                            </div>
+                        </div>
+                        <div class="map-container">
+                            <div id="google-map"></div>
+                            <div class="map-legend">
+                                <div class="legend-item">
+                                    <span class="legend-color road"></span>
+                                    <span>Road</span>
+                                </div>
+                                <div class="legend-item">
+                                    <span class="legend-color electricity"></span>
+                                    <span>Electricity</span>
+                                </div>
+                                <div class="legend-item">
+                                    <span class="legend-color water"></span>
+                                    <span>Water</span>
+                                </div>
+                                <div class="legend-item">
+                                    <span class="legend-color sanitation"></span>
+                                    <span>Sanitation</span>
+                                </div>
+                                <div class="legend-item">
+                                    <span class="legend-color others"></span>
+                                    <span>Others</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Issues Tab -->
+                <div class="tab-content" id="issues">
+                    <div class="issues-container">
+                        <div class="issues-header">
+                            <h3>Issue Management</h3>
+                            <div class="issues-filters">
+                                <select class="status-filter">
+                                    <option>All Status</option>
+                                    <option>New</option>
+                                    <option>Seen</option>
+                                    <option>Active</option>
+                                    <option>Done</option>
+                                </select>
+                                <select class="priority-filter">
+                                    <option>All Priority</option>
+                                    <option>Low</option>
+                                    <option>Medium</option>
+                                    <option>High</option>
+                                    <option>Urgent</option>
+                                </select>
+
+                            </div>
+                        </div>
+                        
+                        <div class="issues-table">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Issue Type</th>
+                                        <th>Location</th>
+                                        <th>Reporter</th>
+                                        <th>Status</th>
+                                        <th>Priority</th>
+                                        <th>Date</th>
+                                        
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>#001</td>
+                                        <td><span class="issue-type road">Road</span></td>
+                                        <td>Main Street, Downtown</td>
+                                        <td>John Doe</td>
+                                        <td><span class="status new">New</span></td>
+                                        <td><span class="priority high">High</span></td>
+                                        <td>2024-01-15</td>
+                                    </tr>
+                                    <tr>
+                                        <td>#002</td>
+                                        <td><span class="issue-type electricity">Electricity</span></td>
+                                        <td>Park Avenue, West Side</td>
+                                        <td>Jane Smith</td>
+                                        <td><span class="status seen">Seen</span></td>
+                                        <td><span class="priority medium">Medium</span></td>
+                                        <td>2024-01-14</td>
+                                    </tr>
+                                    <tr>
+                                        <td>#003</td>
+                                        <td><span class="issue-type water">Water</span></td>
+                                        <td>River Road, North End</td>
+                                        <td>Mike Johnson</td>
+                                        <td><span class="status done">Done</span></td>
+                                        <td><span class="priority urgent">Urgent</span></td>
+                                        <td>2024-01-13</td>
+                                    </tr>
+                                    <tr>
+                                        <td>#004</td>
+                                        <td><span class="issue-type sanitation">Sanitation</span></td>
+                                        <td>Beach Boulevard, South</td>
+                                        <td>Sarah Wilson</td>
+                                        <td><span class="status active">Active</span></td>
+                                        <td><span class="priority low">Low</span></td>
+                                        <td>2024-01-15</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tasks Tab -->
+                <div class="tab-content" id="tasks">
+                    <div class="tasks-container">
+                        <div class="tasks-header">
+                            <h3>Task Management</h3>
+                        </div>
+                        
+                        <div class="tasks-board">
+                            <div class="task-column">
+                                <h4>To Do <span class="task-count">3</span></h4>
+                                <div class="task-list" data-status="todo">
+                                    <div class="task-card" draggable="true" data-task-id="1">
+                                        <div class="task-header">
+                                            <span class="task-priority high">High</span>
+                                            <span class="task-type road">Road</span>
+                                        </div>
+                                        <h5>Fix pothole on Main Street</h5>
+                                        <p>Large pothole causing traffic issues</p>
+                                        <div class="task-footer">
+                                            <span class="task-assignee">Assigned to: Road Crew</span>
+                                            <span class="task-date">Due: Jan 20, 2024</span>
+                                        </div>
+                                    </div>
+                                    <div class="task-card" draggable="true" data-task-id="2">
+                                        <div class="task-header">
+                                            <span class="task-priority medium">Medium</span>
+                                            <span class="task-type electricity">Electricity</span>
+                                        </div>
+                                        <h5>Replace broken street light</h5>
+                                        <p>Light not working on Park Avenue</p>
+                                        <div class="task-footer">
+                                            <span class="task-assignee">Assigned to: Electrical Team</span>
+                                            <span class="task-date">Due: Jan 22, 2024</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="task-column">
+                                <h4>In Progress <span class="task-count">2</span></h4>
+                                <div class="task-list" data-status="in-progress">
+                                    <div class="task-card" draggable="true" data-task-id="3">
+                                        <div class="task-header">
+                                            <span class="task-priority urgent">Urgent</span>
+                                            <span class="task-type water">Water</span>
+                                        </div>
+                                        <h5>Fix water pipeline burst</h5>
+                                        <p>Emergency repair needed</p>
+                                        <div class="task-footer">
+                                            <span class="task-assignee">Assigned to: Water Dept</span>
+                                            <span class="task-date">Due: Jan 16, 2024</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="task-column">
+                                <h4>Completed <span class="task-count">1</span></h4>
+                                <div class="task-list" data-status="completed">
+                                    <div class="task-card completed" draggable="true" data-task-id="4">
+                                        <div class="task-header">
+                                            <span class="task-priority low">Low</span>
+                                            <span class="task-type sanitation">Sanitation</span>
+                                        </div>
+                                        <h5>Clean up trash bins</h5>
+                                        <p>Empty and clean public bins</p>
+                                        <div class="task-footer">
+                                            <span class="task-assignee">Assigned to: Sanitation Crew</span>
+                                            <span class="task-date">Completed: Jan 15, 2024</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analytics Tab -->
+                <div class="tab-content" id="analytics">
+                    <div class="analytics-container">
+                        <div class="analytics-header">
+                            <div class="analytics-title">
+                                <h2>Analytics Dashboard</h2>
+                                <p>Data-driven insights and performance metrics</p>
+                            </div>
+                            <div class="analytics-controls">
+                                <div class="date-range">
+                                    <label>Time Period:</label>
+                                    <select id="dateRangeSelect">
+                                        <option value="today">Today</option>
+                                        <option value="week" selected>Last Week</option>
+                                        <option value="month">Last Month</option>
+                                        <option value="quarter">Last Quarter</option>
+                                        <option value="year">Last Year</option>
+                                    </select>
+                                </div>
+                                <button class="refresh-analytics">
+                                    <i class="fas fa-sync-alt"></i>
+                                    Refresh
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="analytics-grid">
+                            <!-- Issue Types Distribution -->
+                            <div class="chart-container pie-chart-container">
+                                <div class="chart-header">
+                                    <h4>Issue Types Distribution</h4>
+                                    <div class="chart-actions">
+                                        <button class="chart-action-btn" data-action="export">
+                                            <i class="fas fa-download"></i>
+                                        </button>
+                                        <button class="chart-action-btn" data-action="fullscreen">
+                                            <i class="fas fa-expand"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="pie-chart-wrapper">
+                                    <div class="pie-chart">
+                                        <div class="pie-segment" data-type="road" data-percentage="35" style="--percentage: 35; --color: #FF9800; --start: 0deg;">
+                                            <div class="segment-label">Road</div>
+                                        </div>
+                                        <div class="pie-segment" data-type="electricity" data-percentage="25" style="--percentage: 25; --color: #FBC02D; --start: 126deg;">
+                                            <div class="segment-label">Electricity</div>
+                                        </div>
+                                        <div class="pie-segment" data-type="water" data-percentage="20" style="--percentage: 20; --color: #2196F3; --start: 216deg;">
+                                            <div class="segment-label">Water</div>
+                                        </div>
+                                        <div class="pie-segment" data-type="sanitation" data-percentage="15" style="--percentage: 15; --color: #795548; --start: 288deg;">
+                                            <div class="segment-label">Sanitation</div>
+                                        </div>
+                                        <div class="pie-segment" data-type="others" data-percentage="5" style="--percentage: 5; --color: #9E9E9E; --start: 342deg;">
+                                            <div class="segment-label">Others</div>
+                                        </div>
+                                    </div>
+                                    <div class="pie-legend">
+                                        <div class="legend-item" data-type="road">
+                                            <div class="legend-color" style="background: #FF9800;"></div>
+                                            <span>Road (35%)</span>
+                                            <span class="legend-count">1,247</span>
+                                        </div>
+                                        <div class="legend-item" data-type="electricity">
+                                            <div class="legend-color" style="background: #FBC02D;"></div>
+                                            <span>Electricity (25%)</span>
+                                            <span class="legend-count">891</span>
+                                        </div>
+                                        <div class="legend-item" data-type="water">
+                                            <div class="legend-color" style="background: #2196F3;"></div>
+                                            <span>Water (20%)</span>
+                                            <span class="legend-count">713</span>
+                                        </div>
+                                        <div class="legend-item" data-type="sanitation">
+                                            <div class="legend-color" style="background: #795548;"></div>
+                                            <span>Sanitation (15%)</span>
+                                            <span class="legend-count">534</span>
+                                        </div>
+                                        <div class="legend-item" data-type="others">
+                                            <div class="legend-color" style="background: #9E9E9E;"></div>
+                                            <span>Others (5%)</span>
+                                            <span class="legend-count">178</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Response Time Trends -->
+                            <div class="chart-container line-chart-container">
+                                <div class="chart-header">
+                                    <h4>Response Time Trends</h4>
+                                    <div class="chart-actions">
+                                        <button class="chart-action-btn" data-action="export">
+                                            <i class="fas fa-download"></i>
+                                        </button>
+                                        <button class="chart-action-btn" data-action="fullscreen">
+                                            <i class="fas fa-expand"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="line-chart-wrapper">
+                                    <div class="line-chart">
+                                        <div class="chart-grid">
+                                            <div class="grid-line"></div>
+                                            <div class="grid-line"></div>
+                                            <div class="grid-line"></div>
+                                            <div class="grid-line"></div>
+                                            <div class="grid-line"></div>
+                                        </div>
+                                        <div class="chart-line">
+                                            <svg width="100%" height="200" viewBox="0 0 400 200">
+                                                <path d="M 0 180 L 50 150 L 100 120 L 150 90 L 200 60 L 250 80 L 300 40 L 350 20 L 400 10" 
+                                                      stroke="#2C6E49" stroke-width="3" fill="none"/>
+                                                <path d="M 0 180 L 50 150 L 100 120 L 150 90 L 200 60 L 250 80 L 300 40 L 350 20 L 400 10 L 400 200 L 0 200 Z" 
+                                                      fill="url(#gradient)" opacity="0.3"/>
+                                                <defs>
+                                                    <linearGradient id="gradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                                                        <stop offset="0%" style="stop-color:#2C6E49;stop-opacity:0.8" />
+                                                        <stop offset="100%" style="stop-color:#2C6E49;stop-opacity:0.1" />
+                                                    </linearGradient>
+                                                </defs>
+                                            </svg>
+                                        </div>
+                                        <div class="chart-labels">
+                                            <span>Mon</span>
+                                            <span>Tue</span>
+                                            <span>Wed</span>
+                                            <span>Thu</span>
+                                            <span>Fri</span>
+                                            <span>Sat</span>
+                                            <span>Sun</span>
+                                        </div>
+                                        <div class="chart-values">
+                                            <span>24h</span>
+                                            <span>18h</span>
+                                            <span>12h</span>
+                                            <span>6h</span>
+                                            <span>0h</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Department Performance -->
+                            <div class="chart-container bar-chart-container">
+                                <div class="chart-header">
+                                    <h4>Department Performance</h4>
+                                    <div class="chart-actions">
+                                        <button class="chart-action-btn" data-action="export">
+                                            <i class="fas fa-download"></i>
+                                        </button>
+                                        <button class="chart-action-btn" data-action="fullscreen">
+                                            <i class="fas fa-expand"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="bar-chart-wrapper">
+                                    <div class="bar-chart">
+                                        <div class="chart-grid">
+                                            <div class="grid-line"></div>
+                                            <div class="grid-line"></div>
+                                            <div class="grid-line"></div>
+                                            <div class="grid-line"></div>
+                                            <div class="grid-line"></div>
+                                        </div>
+                                        <div class="bars-container">
+                                            <div class="bar-group">
+                                                <div class="bar" style="--height: 85; --color: #FF9800;" data-value="85">
+                                                    <div class="bar-value">85%</div>
+                                                </div>
+                                                <div class="bar-label">Roads</div>
+                                            </div>
+                                            <div class="bar-group">
+                                                <div class="bar" style="--height: 72; --color: #FBC02D;" data-value="72">
+                                                    <div class="bar-value">72%</div>
+                                                </div>
+                                                <div class="bar-label">Electrical</div>
+                                            </div>
+                                            <div class="bar-group">
+                                                <div class="bar" style="--height: 93; --color: #2196F3;" data-value="93">
+                                                    <div class="bar-value">93%</div>
+                                                </div>
+                                                <div class="bar-label">Water</div>
+                                            </div>
+                                            <div class="bar-group">
+                                                <div class="bar" style="--height: 68; --color: #795548;" data-value="68">
+                                                    <div class="bar-value">68%</div>
+                                                </div>
+                                                <div class="bar-label">Sanitation</div>
+                                            </div>
+                                        </div>
+                                        <div class="chart-values">
+                                            <span>100%</span>
+                                            <span>75%</span>
+                                            <span>50%</span>
+                                            <span>25%</span>
+                                            <span>0%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Advanced Analytics -->
+                            <div class="advanced-analytics">
+                                <!-- Response Time Metrics -->
+                                <div class="analytics-section">
+                                    <h4>Response Time Metrics</h4>
+                                    <div class="response-time-grid">
+                                        <div class="response-metric">
+                                            <div class="metric-value">2.3h</div>
+                                            <div class="metric-label">Avg First Response</div>
+                                            <div class="metric-trend positive">↓ 18%</div>
+                                        </div>
+                                        <div class="response-metric">
+                                            <div class="metric-value">8.7h</div>
+                                            <div class="metric-label">Avg Resolution Time</div>
+                                            <div class="metric-trend positive">↓ 12%</div>
+                                        </div>
+                                        <div class="response-metric">
+                                            <div class="metric-value">24h</div>
+                                            <div class="metric-label">SLA Compliance</div>
+                                            <div class="metric-trend positive">↑ 5%</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Department Performance -->
+                                <div class="analytics-section">
+                                    <h4>Department Performance</h4>
+                                    <div class="department-metrics">
+                                        <div class="dept-metric">
+                                            <div class="dept-name">Roads Department</div>
+                                            <div class="dept-stats">
+                                                <span class="dept-score">94%</span>
+                                                <span class="dept-issues">156 issues</span>
+                                                <span class="dept-time">6.2h avg</span>
+                                            </div>
+                                        </div>
+                                        <div class="dept-metric">
+                                            <div class="dept-name">Electrical Department</div>
+                                            <div class="dept-stats">
+                                                <span class="dept-score">87%</span>
+                                                <span class="dept-issues">89 issues</span>
+                                                <span class="dept-time">4.8h avg</span>
+                                            </div>
+                                        </div>
+                                        <div class="dept-metric">
+                                            <div class="dept-name">Water Department</div>
+                                            <div class="dept-stats">
+                                                <span class="dept-score">91%</span>
+                                                <span class="dept-issues">67 issues</span>
+                                                <span class="dept-time">3.1h avg</span>
+                                            </div>
+                                        </div>
+                                        <div class="dept-metric">
+                                            <div class="dept-name">Sanitation Department</div>
+                                            <div class="dept-stats">
+                                                <span class="dept-score">83%</span>
+                                                <span class="dept-issues">134 issues</span>
+                                                <span class="dept-time">7.5h avg</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Heatmap Section -->
+                                <div class="analytics-section">
+                                    <h4>Issue Heatmap</h4>
+                                    <div class="heatmap-container">
+                                        <div class="heatmap-grid">
+                                            <div class="heatmap-cell high" data-issues="45" data-location="Downtown">45</div>
+                                            <div class="heatmap-cell medium" data-issues="23" data-location="West Side">23</div>
+                                            <div class="heatmap-cell low" data-issues="12" data-location="East End">12</div>
+                                            <div class="heatmap-cell high" data-issues="38" data-location="North District">38</div>
+                                            <div class="heatmap-cell medium" data-issues="19" data-location="South Side">19</div>
+                                            <div class="heatmap-cell low" data-issues="8" data-location="Central Park">8</div>
+                                            <div class="heatmap-cell medium" data-issues="27" data-location="Industrial Zone">27</div>
+                                            <div class="heatmap-cell low" data-issues="15" data-location="Residential">15</div>
+                                            <div class="heatmap-cell high" data-issues="42" data-location="Commercial">42</div>
+                                        </div>
+                                        <div class="heatmap-legend">
+                                            <div class="legend-item">
+                                                <span class="legend-color high"></span>
+                                                <span>High (30+ issues)</span>
+                                            </div>
+                                            <div class="legend-item">
+                                                <span class="legend-color medium"></span>
+                                                <span>Medium (15-29 issues)</span>
+                                            </div>
+                                            <div class="legend-item">
+                                                <span class="legend-color low"></span>
+                                                <span>Low (0-14 issues)</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
